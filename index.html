@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laxora Tech - Digital Solutions</title>
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Laxora Tech - Digital Solutions">
+  <meta property="og:description" content="We craft modern websites, apps, and solutions to grow your business.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+  <meta property="og:url" content="https://example.com/laxora-tech">
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Laxora Tech - Digital Solutions">
+  <meta name="twitter:description" content="We craft modern websites, apps, and solutions to grow your business.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <!-- AOS for Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* Custom Tailwind overrides and animations */
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    .animate-fadeIn { animation: fadeIn 1s ease-in-out; }
+    .animate-slideInUp { animation: slideInUp 1s ease-in-out; }
+    .animate-zoomIn { animation: zoomIn 1s ease-in-out; }
+    .animate-bounceIn { animation: bounceIn 1s ease-in-out; }
+    .icon-animate {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .icon-animate:hover {
+      transform: scale(1.2);
+      color: #007BFF;
+    }
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+    .button-hover {
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .button-hover:hover {
+      transform: scale(1.05);
+    }
+    section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .navbar-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .navbar-link:hover::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #007BFF;
+    }
+    .navbar-link.active {
+      color: #007BFF;
+      font-weight: 600;
+    }
+    .navbar-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #007BFF;
+    }
+    /* Dropdown Styles */
+    .dropdown {
+      position: relative;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      min-width: 160px;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .dropdown:hover .dropdown-menu {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 16px;
+      color: #4B5563;
+      transition: background-color 0.2s ease;
+    }
+    .dropdown-menu a:hover {
+      background-color: #EFF6FF;
+      color: #007BFF;
+    }
+    /* Parallax Background */
+    .parallax-bg {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        background: transparent;
+        padding-left: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased">
+  <!-- Scroll to Top Button -->
+  <div class="scroll-up-btn fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full cursor-pointer hover:bg-blue-700 transition z-50 hidden">
+    <i class="fas fa-angle-up text-xl icon-animate"></i>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar bg-white shadow-lg sticky top-0 z-50" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <div class="flex justify-between items-center py-4">
+        <div class="logo flex items-center">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40&q=80" alt="Laxora Tech Logo" class="w-10 h-10 mr-2 rounded-full">
+          <a href="#home" class="text-2xl font-bold text-blue-600">Laxora<span class="text-gray-800">Tech</span></a>
+        </div>
+        <ul class="menu hidden md:flex space-x-6">
+          <li><a href="#home" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium navbar-link">Home</a></li>
+          <li class="dropdown">
+            <a href="#services" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium navbar-link flex items-center">Services <i class="fas fa-chevron-down ml-1 text-sm"></i></a>
+            <div class="dropdown-menu">
+              <a href="#services">Web Development</a>
+              <a href="#services">App Development</a>
+              <a href="#services">Cybersecurity</a>
+              <a href="#services">SEO & Marketing</a>
+              <a href="#services">Cloud Services</a>
+              <a href="#services">Data Analytics</a>
+            </div>
+          </li>
+          <li class="dropdown">
+            <a href="#portfolio" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium navbar-link flex items-center">Portfolio <i class="fas fa-chevron-down ml-1 text-sm"></i></a>
+            <div class="dropdown-menu">
+              <a href="#portfolio">E-Commerce</a>
+              <a href="#portfolio">Social Media App</a>
+              <a href="#portfolio">Portfolio Website</a>
+              <a href="#portfolio">FinTech Platform</a>
+              <a href="#portfolio">Healthcare App</a>
+              <a href="#portfolio">EdTech Website</a>
+            </div>
+          </li>
+          <li><a href="#team" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium navbar-link">Team</a></li>
+          <li><a href="#blog" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium navbar-link">Blog</a></li>
+          <li><a href="#pricing" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium navbar-link">Pricing</a></li>
+          <li><a href="#faq" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium navbar-link">FAQ</a></li>
+          <li class="dropdown">
+            <a href="#about" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium navbar-link flex items-center">About <i class="fas fa-chevron-down ml-1 text-sm"></i></a>
+            <div class="dropdown-menu">
+              <a href="#about">Our Mission</a>
+              <a href="#about">Our Vision</a>
+              <a href="#testimonials">Testimonials</a>
+            </div>
+          </li>
+          <li><a href="#contact" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium navbar-link">Contact</a></li>
+        </ul>
+        <div class="menu-btn md:hidden text-gray-600 cursor-pointer">
+          <i class="fas fa-bars text-2xl"></i>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden bg-white shadow-lg md:hidden">
+      <ul class="flex flex-col space-y-4 p-4">
+        <li><a href="#home" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium">Home</a></li>
+        <li>
+          <a href="#services" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium">Services</a>
+          <div class="dropdown-menu">
+            <a href="#services">Web Development</a>
+            <a href="#services">App Development</a>
+            <a href="#services">Cybersecurity</a>
+            <a href="#services">SEO & Marketing</a>
+            <a href="#services">Cloud Services</a>
+            <a href="#services">Data Analytics</a>
+          </div>
+        </li>
+        <li>
+          <a href="#portfolio" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium">Portfolio</a>
+          <div class="dropdown-menu">
+            <a href="#portfolio">E-Commerce</a>
+            <a href="#portfolio">Social Media App</a>
+            <a href="#portfolio">Portfolio Website</a>
+            <a href="#portfolio">FinTech Platform</a>
+            <a href="#portfolio">Healthcare App</a>
+            <a href="#portfolio">EdTech Website</a>
+          </div>
+        </li>
+        <li><a href="#team" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium">Team</a></li>
+        <li><a href="#blog" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium">Blog</a></li>
+        <li><a href="#pricing" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium">Pricing</a></li>
+        <li><a href="#faq" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium">FAQ</a></li>
+        <li>
+          <a href="#about" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium">About</a>
+          <div class="dropdown-menu">
+            <a href="#about">Our Mission</a>
+            <a href="#about">Our Vision</a>
+            <a href="#testimonials">Testimonials</a>
+          </div>
+        </li>
+        <li><a href="#contact" class="menu-btn text-gray-600 hover:text-blue-600 transition font-medium">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="home flex items-center bg-gradient-to-r from-blue-100 to-cyan-100 pt-12 md:pt-16 parallax-bg" id="home" style="background-image: url('https://images.unsplash.com/photo-1516321310765-79edef1b1f38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="home-content text-center md:text-left animate-slideInUp" data-aos="fade-up">
+          <h1 class="text-xl md:text-2xl lg:text-3xl text-gray-600">Innovate with</h1>
+          <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mt-2">Laxora<span class="text-blue-600">Tech</span></h2>
+          <h3 class="text-xl md:text-2xl lg:text-3xl text-gray-600 mt-2">Your <span class="typing font-semibold text-blue-600"></span> Partner</h3>
+          <p class="mt-4 text-gray-600 leading-relaxed max-w-lg">We craft modern websites, apps, and solutions to grow your business. With our expertise in digital innovation, we help you achieve your goals with cutting-edge technology.</p>
+          <div class="mt-6 space-x-4">
+            <a href="#services" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg button-hover" data-aos="zoom-in">Explore Services</a>
+            <a href="#contact" class="inline-block bg-gray-600 text-white px-6 py-3 rounded-lg button-hover">Get a Quote</a>
+          </div>
+        </div>
+        <div class="w-full max-w-md mx-auto md:max-w-none animate-zoomIn" data-aos="zoom-in" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Laxora Tech Brand Image" class="w-full h-auto rounded-lg shadow-md">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services py-16 bg-white" id="services">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-12 animate-fadeIn" data-aos="fade-down">Our Services</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="100">
+          <div class="box text-center">
+            <i class="fas fa-globe text-4xl text-blue-600 mb-4 icon-animate"></i>
+            <h3 class="text-xl font-semibold text-gray-800">Web Development</h3>
+            <p class="mt-2 text-gray-600">Responsive and modern websites built with the latest technologies, including custom CMS and e-commerce solutions.</p>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="200">
+          <div class="box text-center">
+            <i class="fas fa-mobile-alt text-4xl text-blue-600 mb-4 icon-animate"></i>
+            <h3 class="text-xl font-semibold text-gray-800">App Development</h3>
+            <p class="mt-2 text-gray-600">Cross-platform mobile apps that deliver seamless experiences, with focus on UI/UX and performance optimization.</p>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="300">
+          <div class="box text-center">
+            <i class="fas fa-shield-alt text-4xl text-blue-600 mb-4 icon-animate"></i>
+            <h3 class="text-xl font-semibold text-gray-800">Cybersecurity</h3>
+            <p class="mt-2 text-gray-600">Secure digital solutions with best practices, penetration testing, and ongoing security monitoring.</p>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="400">
+          <div class="box text-center">
+            <i class="fas fa-search-dollar text-4xl text-blue-600 mb-4 icon-animate"></i>
+            <h3 class="text-xl font-semibold text-gray-800">SEO & Marketing</h3>
+            <p class="mt-2 text-gray-600">Optimize your online presence with SEO, content marketing, and social media strategies.</p>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="500">
+          <div class="box text-center">
+            <i class="fas fa-cloud text-4xl text-blue-600 mb-4 icon-animate"></i>
+            <h3 class="text-xl font-semibold text-gray-800">Cloud Services</h3>
+            <p class="mt-2 text-gray-600">Scalable cloud solutions with AWS, Azure, and Google Cloud for efficient operations.</p>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="600">
+          <div class="box text-center">
+            <i class="fas fa-chart-line text-4xl text-blue-600 mb-4 icon-animate"></i>
+            <h3 class="text-xl font-semibold text-gray-800">Data Analytics</h3>
+            <p class="mt-2 text-gray-600">Harness data for insights with advanced analytics and AI-driven tools.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section class="portfolio py-16 bg-gray-100" id="portfolio">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-12 animate-fadeIn" data-aos="fade-down">Our Portfolio</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="zoom-in" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1556740714-7c1b7e7c7f7c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="E-Commerce Website" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">E-Commerce Website</h3>
+          <p class="mt-2 text-gray-600">A modern and secure online store with seamless checkout experience.</p>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="zoom-in" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Social Media App" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">Social Media App</h3>
+          <p class="mt-2 text-gray-600">A cross-platform app built with React Native and Firebase.</p>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="zoom-in" data-aos-delay="300">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Portfolio Website" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">Portfolio Website</h3>
+          <p class="mt-2 text-gray-600">A personal brand website with animations, blog, and SEO optimization.</p>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="zoom-in" data-aos-delay="400">
+          <img src="https://images.unsplash.com/photo-1551288049-b1b3a47c4e4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="FinTech Platform" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">FinTech Platform</h3>
+          <p class="mt-2 text-gray-600">Secure financial app with real-time analytics and blockchain integration.</p>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="zoom-in" data-aos-delay="500">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173fdabea2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Healthcare App" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">Healthcare App</h3>
+          <p class="mt-2 text-gray-600">Telemedicine platform with AI diagnostics and patient management.</p>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="zoom-in" data-aos-delay="600">
+          <img src="https://images.unsplash.com/photo-1516321310765-79edef1b1f38?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="EdTech Website" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">EdTech Website</h3>
+          <p class="mt-2 text-gray-600">Online learning platform with interactive courses and progress tracking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team py-16 bg-white" id="team">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-12 animate-fadeIn" data-aos="fade-down">Our Team</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member 1" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">John Doe</h3>
+          <p class="mt-2 text-gray-600">CEO & Founder</p>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member 2" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">Jane Smith</h3>
+          <p class="mt-2 text-gray-600">Lead Developer</p>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="300">
+          <img src="https://images.unsplash.com/photo-1519345182560-3f834c6d4b6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member 3" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">Alice Johnson</h3>
+          <p class="mt-2 text-gray-600">UI/UX Designer</p>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="400">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member 4" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">Bob Brown</h3>
+          <p class="mt-2 text-gray-600">Security Expert</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Section -->
+  <section class="blog py-16 bg-gray-100" id="blog">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-12 animate-fadeIn" data-aos="fade-down">Our Blog</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1516321310765-79edef1b1f38?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Blog Post 1" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">The Future of Web Development</h3>
+          <p class="mt-2 text-gray-600">Explore the latest trends in web technologies and how they can benefit your business.</p>
+          <a href="#" class="mt-4 inline-block text-blue-600 hover:underline">Read More</a>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1551288049-b1b3a47c4e4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Blog Post 2" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">App Security Best Practices</h3>
+          <p class="mt-2 text-gray-600">Learn how to protect your apps from common vulnerabilities.</p>
+          <a href="#" class="mt-4 inline-block text-blue-600 hover:underline">Read More</a>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="300">
+          <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Blog Post 3" class="w-full h-56 object-cover rounded-lg mb-4">
+          <h3 class="text-xl font-semibold text-gray-800">AI in Digital Solutions</h3>
+          <p class="mt-2 text-gray-600">How artificial intelligence is revolutionizing the digital landscape.</p>
+          <a href="#" class="mt-4 inline-block text-blue-600 hover:underline">Read More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing py-16 bg-white" id="pricing">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-12 animate-fadeIn" data-aos="fade-down">Pricing Plans</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="text-xl font-semibold text-gray-800">Basic</h3>
+          <p class="mt-2 text-gray-600">$99/month</p>
+          <ul class="mt-4 space-y-2 text-gray-600">
+            <li>Standard Website</li>
+            <li>Basic Support</li>
+            <li>1 Revision</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-block bg-blue-600 text-white px-6 py-3 rounded-lg button-hover">Choose Plan</a>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="text-xl font-semibold text-gray-800">Pro</h3>
+          <p class="mt-2 text-gray-600">$199/month</p>
+          <ul class="mt-4 space-y-2 text-gray-600">
+            <li>Advanced Website & App</li>
+            <li>Priority Support</li>
+            <li>Unlimited Revisions</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-block bg-blue-600 text-white px-6 py-3 rounded-lg button-hover">Choose Plan</a>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="300">
+          <h3 class="text-xl font-semibold text-gray-800">Enterprise</h3>
+          <p class="mt-2 text-gray-600">Custom Pricing</p>
+          <ul class="mt-4 space-y-2 text-gray-600">
+            <li>Full Suite Solutions</li>
+            <li>Dedicated Team</li>
+            <li>24/7 Support</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-block bg-blue-600 text-white px-6 py-3 rounded-lg button-hover">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq py-16 bg-gray-100" id="faq">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-12 animate-fadeIn" data-aos="fade-down">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <div class="bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="text-xl font-semibold text-gray-800">What services do you offer?</h3>
+          <p class="mt-2 text-gray-600">We offer web development, app development, cybersecurity, and more.</p>
+        </div>
+        <div class="bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="text-xl font-semibold text-gray-800">How long does a project take?</h3>
+          <p class="mt-2 text-gray-600">It depends on the scope, but typically 4-12 weeks.</p>
+        </div>
+        <div class="bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="fade-up" data-aos-delay="300">
+          <h3 class="text-xl font-semibold text-gray-800">What is your pricing model?</h3>
+          <p class="mt-2 text-gray-600">We offer fixed-price and hourly rates, tailored to your needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials py-16 bg-white" id="testimonials">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-12 animate-fadeIn" data-aos="fade-down">What Our Clients Say</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="flip-left" data-aos-delay="100">
+          <div class="box text-center">
+            <p class="text-gray-600 mb-4">"Laxora Tech transformed our business website into a modern, fast, and secure platform. Highly recommended!"</p>
+            <h4 class="text-blue-600 font-semibold">— Sarah Johnson, CEO of TrendyMart</h4>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="flip-left" data-aos-delay="200">
+          <div class="box text-center">
+            <p class="text-gray-600 mb-4">"Their app development skills are top-notch. Our mobile app now has a sleek design and smooth user experience."</p>
+            <h4 class="text-blue-600 font-semibold">— Michael Lee, Founder of ChatNow</h4>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="flip-left" data-aos-delay="300">
+          <div class="box text-center">
+            <p class="text-gray-600 mb-4">"The team at Laxora Tech not only built our website but also ensured strong cybersecurity. Excellent service!"</p>
+            <h4 class="text-blue-600 font-semibold">— Priya Sharma, CTO of FinSecure</h4>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="flip-left" data-aos-delay="400">
+          <div class="box text-center">
+            <p class="text-gray-600 mb-4">"Outstanding work on our e-commerce platform. Sales have increased significantly!"</p>
+            <h4 class="text-blue-600 font-semibold">— David Wilson, Manager at ShopEasy</h4>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg shadow-lg p-6 card-hover animate-slideInUp" data-aos="flip-left" data-aos-delay="500">
+          <div class="box text-center">
+            <p class="text-gray-600 mb-4">"Professional and reliable. Delivered our project on time and within budget."</p>
+            <h4 class="text-blue-600 font-semibold">— Emily Davis, Director at InnovateCo</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about py-16 bg-gray-100" id="about">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-12 animate-fadeIn" data-aos="fade-down">About Us</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="text-center md:text-left animate-slideInUp" data-aos="fade-right">
+          <p class="text-gray-600 leading-relaxed">
+            At <span class="font-bold">Laxora Tech</span>, we believe in innovation, creativity, and digital excellence. 
+            We’re a 100% digital company helping businesses thrive online with cutting-edge websites, apps, and secure solutions. Our team of experts is dedicated to delivering high-quality results that drive growth and success.
+          </p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1516321310765-79edef1b1f38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About Laxora Tech" class="w-full h-auto rounded-lg shadow-md animate-zoomIn" data-aos="zoom-in">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact py-16 bg-white" id="contact">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-12 animate-fadeIn" data-aos="fade-down">Contact Us</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 animate-slideInUp" data-aos="fade-up">
+        <div class="column left">
+          <h3 class="text-xl lg:text-2xl font-semibold text-gray-800">Get in Touch</h3>
+          <div class="icons mt-6 space-y-4">
+            <div class="row flex items-center">
+              <i class="fas fa-user text-blue-600 text-2xl mr-4 icon-animate"></i>
+              <div class="info">
+                <div class="head font-medium text-gray-800">Name</div>
+                <div class="sub-title text-gray-600">Laxman Poudel</div>
+              </div>
+            </div>
+            <div class="row flex items-center">
+              <i class="fas fa-phone text-blue-600 text-2xl mr-4 icon-animate"></i>
+              <div class="info">
+                <div class="head font-medium text-gray-800">Phone</div>
+                <div class="sub-title text-gray-600">+977 9867844454</div>
+              </div>
+            </div>
+            <div class="row flex items-center">
+              <i class="fas fa-envelope text-blue-600 text-2xl mr-4 icon-animate"></i>
+              <div class="info">
+                <div class="head font-medium text-gray-800">Email</div>
+                <div class="sub-title text-gray-600">ethical.laxman@gmail.com</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="column right">
+          <h3 class="text-xl lg:text-2xl font-semibold text-gray-800">Message Us</h3>
+          <form id="contact-form" class="mt-6 space-y-4">
+            <div class="fields grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="field name">
+                <input type="text" name="name" placeholder="Name" required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+              </div>
+              <div class="field email">
+                <input type="email" name="email" placeholder="Email" required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+              </div>
+            </div>
+            <div class="field">
+              <input type="text" name="subject" placeholder="Subject" required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+            </div>
+            <div class="field textarea">
+              <textarea name="message" cols="30" rows="5" placeholder="Message.." required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+            </div>
+            <div class="button-area">
+              <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg button-hover">Send Message</button>
+            </div>
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_subject" value="New Contact Form Submission - Laxora Tech">
+            <input type="hidden" name="_template" value="table">
+          </form>
+          <div id="success-card" class="hidden mt-6 bg-green-100 p-6 rounded-lg shadow-lg text-center">
+            <h3 class="text-xl font-bold text-green-800">Form Submitted Successfully!</h3>
+            <p class="mt-2 text-green-600">We will reach you soon.</p>
+            <i class="fas fa-check-circle text-4xl text-green-600 mt-4"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="bg-gray-800 text-white py-6 animate-fadeIn" data-aos="fade-up">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40&q=80" alt="Laxora Tech Logo" class="w-10 h-10 mb-4 rounded-full">
+          <p class="text-gray-400">Laxora Tech - Innovating Digital Solutions for Tomorrow.</p>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold mb-4">Links</h3>
+          <ul class="space-y-2">
+            <li><a href="#home" class="text-gray-400 hover:text-blue-400">Home</a></li>
+            <li><a href="#services" class="text-gray-400 hover:text-blue-400">Services</a></li>
+            <li><a href="#portfolio" class="text-gray-400 hover:text-blue-400">Portfolio</a></li>
+            <li><a href="#about" class="text-gray-400 hover:text-blue-400">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold mb-4">Social Media</h3>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-blue-400"><i class="fab fa-facebook-f text-2xl"></i></a>
+            <a href="#" class="text-gray-400 hover:text-blue-400"><i class="fab fa-twitter text-2xl"></i></a>
+            <a href="#" class="text-gray-400 hover:text-blue-400"><i class="fab fa-linkedin-in text-2xl"></i></a>
+            <a href="#" class="text-gray-400 hover:text-blue-400"><i class="fab fa-instagram text-2xl"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold mb-4">Newsletter</h3>
+          <form class="flex flex-col space-y-2">
+            <input type="email" placeholder="Your Email" class="p-2 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg button-hover">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <p class="mt-8 text-gray-500 text-center">© 2025 Laxora Tech. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.11/typed.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    $(document).ready(function(){
+      AOS.init({ duration: 1000, once: true });
+
+      try {
+        // Typed.js for typing animation
+        var typed = new Typed(".typing", {
+          strings: ["Digital", "Innovative", "Creative"],
+          typeSpeed: 100,
+          backSpeed: 60,
+          loop: true,
+          showCursor: true,
+          cursorChar: '|'
+        });
+      } catch (error) {
+        console.error('Typed.js initialization failed:', error);
+      }
+
+      try {
+        // Navbar toggle for mobile
+        $('.menu-btn').click(function(e){
+          e.stopPropagation();
+          $('.mobile-menu').slideToggle();
+          $(this).find('i').toggleClass('fa-bars fa-times');
+        });
+
+        // Close mobile menu on click outside
+        $(document).on('click', function(e) {
+          if (!$(e.target).closest('.navbar').length && !$(e.target).hasClass('menu-btn') && !$(e.target).closest('.menu-btn').length) {
+            if (!$('.mobile-menu').is(':hidden')) {
+              $('.mobile-menu').slideUp();
+              $('.menu-btn i').removeClass('fa-times').addClass('fa-bars');
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Navbar toggle failed:', error);
+      }
+
+      try {
+        // Scroll-up button show/hide
+        $(window).scroll(function(){
+          if($(this).scrollTop() > 500){
+            $('.scroll-up-btn').removeClass('hidden').addClass('block');
+          } else {
+            $('.scroll-up-btn').removeClass('block').addClass('hidden');
+          }
+        });
+
+        // Scroll to top
+        $('.scroll-up-btn').click(function(){
+          $('html, body').animate({scrollTop: 0}, 800);
+          return false;
+        });
+      } catch (error) {
+        console.error('Scroll effects failed:', error);
+      }
+
+      try {
+        // Smooth scroll for menu links
+        $('.menu-btn, .dropdown-menu a').click(function(){
+          var target = $(this).attr('href');
+          var navbarHeight = $('#navbar').outerHeight() || 60;
+          $('html, body').animate({
+            scrollTop: $(target).offset().top - navbarHeight
+          }, 800);
+          $('.mobile-menu').slideUp();
+          $('.menu-btn i').removeClass('fa-times').addClass('fa-bars');
+          return false;
+        });
+      } catch (error) {
+        console.error('Smooth scroll failed:', error);
+      }
+
+      try {
+        // Section fade-in animations on scroll
+        $('section').waypoint(function(direction) {
+          if (direction === 'down') {
+            $(this.element).addClass('visible');
+          }
+        }, { offset: '75%' });
+      } catch (error) {
+        console.error('Section animations failed:', error);
+      }
+
+      try {
+        // AJAX Form Submission
+        $('#contact-form').submit(function(e){
+          e.preventDefault();
+          var formData = $(this).serialize();
+          $.ajax({
+            url: "https://formsubmit.co/ajax/ethical.laxman@gmail.com",
+            method: "POST",
+            data: formData,
+            dataType: "json",
+            success: function(response) {
+              $('#contact-form').hide();
+              $('#success-card').removeClass('hidden');
+            },
+            error: function(xhr, status, error) {
+              $('#form-message').text('Error submitting form: ' + (error || 'Unknown error')).addClass('text-red-600').removeClass('text-green-600');
+            }
+          });
+        });
+      } catch (error) {
+        console.error('Form submission failed:', error);
+      }
+    });
+  </script>
+</body>
+</html>
